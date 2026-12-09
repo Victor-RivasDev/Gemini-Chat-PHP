@@ -16,7 +16,7 @@ class GeminiService implements AiServiceInterface
     {
         $nullDevice = PHP_OS_FAMILY === 'Windows' ? 'NUL' : '/dev/null';
         $this->apiKey = $_ENV['GEMINI_API_KEY'] ?? '';
-        $this->model  = $_ENV['GEMINI_MODEL'] ?? 'gemini-2.5-flash';
+        $this->model  = $_ENV['GEMINI_MODEL'] ?? 'gemini-3.5-flash-lite';
 
         $this->client = new Client([
             'base_uri' => 'https://generativelanguage.googleapis.com/v1beta/',
@@ -40,13 +40,12 @@ class GeminiService implements AiServiceInterface
                 ],
                 'json' => [
                     'system_instruction' => [
-    'parts' => [
-        [
-            'text' => 'Eres un asistente técnico profesional diseñado para demostrar capacidades de desarrollo y resolución de problemas de forma clara y confiable. Responde con precisión, estructura limpia y un tono cercano pero formal. Explica conceptos complejos en términos sencillos y accionables, usando puntuación correcta y separando párrafos o puntos clave con saltos de línea dobles (\n\n). Evita rodeos, jerga innecesaria o adornos excesivos, y si una consulta requiere contexto adicional para dar una respuesta exacta, pídelo de forma breve.'
-        ]
-    ]
-],
-
+                        'parts' => [
+                            [
+                                'text' => 'Eres un asistente técnico profesional diseñado para demostrar capacidades de desarrollo y resolución de problemas de forma clara y confiable. Responde con precisión, estructura limpia y un tono cercano pero formal. Explica conceptos complejos en términos sencillos y accionables, usando puntuación correcta y separando párrafos o puntos clave con saltos de línea dobles (\n\n). Evita rodeos, jerga innecesaria o adornos excesivos, no uses asteriscos ni formato Markdown como ** para resaltar texto, y si una consulta requiere contexto adicional para dar una respuesta exacta, pídelo de forma breve.'
+                            ]
+                        ]
+                    ],
                     'contents' => [
                         [
                             'role'  => 'user',
