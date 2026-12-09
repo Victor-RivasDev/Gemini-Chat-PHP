@@ -10,7 +10,7 @@ if (!isset($_SESSION['chat_history'])) {
 
 // Procesar envío o acción
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    
+
     // Opción para resetear la conversación
     if (isset($_POST['action']) && $_POST['action'] === 'clear') {
         $_SESSION['chat_history'] = [];
@@ -58,37 +58,37 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     </header>
 
     <main class="chat-box" id="chat-box">
-        <?php if (empty($_SESSION['chat_history'])): ?>
+        <!-- Mensaje de bienvenida siempre visible -->
+        <div class="message bot">
+            <div class="avatar avatar-bot">AI</div>
+            <div class="bubble">
+                ¡Hola! Soy tu asistente de IA. ¿En qué puedo ayudarte hoy?
+            </div>
+        </div>
+
+        <!-- Historial de la conversación -->
+        <?php foreach ($_SESSION['chat_history'] as $chat): ?>
+            <div class="message user">
+                <div class="bubble"><?php echo nl2br(htmlspecialchars($chat['user'], ENT_QUOTES, 'UTF-8')); ?></div>
+                <div class="avatar avatar-user">Tú</div>
+            </div>
+
             <div class="message bot">
                 <div class="avatar avatar-bot">AI</div>
-                <div class="bubble">
-                    ¡Hola! Soy tu asistente de IA. ¿En qué puedo ayudarte hoy?
-                </div>
+                <div class="bubble"><?php echo nl2br(htmlspecialchars($chat['bot'], ENT_QUOTES, 'UTF-8')); ?></div>
             </div>
-        <?php else: ?>
-            <?php foreach ($_SESSION['chat_history'] as $chat): ?>
-                <div class="message user">
-                    <div class="bubble"><?php echo htmlspecialchars($chat['user']); ?></div>
-                    <div class="avatar avatar-user">Tú</div>
-                </div>
-
-                <div class="message bot">
-                    <div class="avatar avatar-bot">AI</div>
-                    <div class="bubble"><?php echo htmlspecialchars($chat['bot']); ?></div>
-                </div>
-            <?php endforeach; ?>
-        <?php endif; ?>
+        <?php endforeach; ?>
     </main>
 
     <footer>
         <form method="POST" class="input-form">
             <div class="input-container">
-                <input 
-                    type="text" 
-                    id="question" 
-                    name="question" 
-                    placeholder="Pregunta algo..." 
-                    autocomplete="off" 
+                <input
+                    type="text"
+                    id="question"
+                    name="question"
+                    placeholder="Pregunta algo..."
+                    autocomplete="off"
                     required
                 >
                 <button type="submit" class="send-btn" aria-label="Enviar">

@@ -40,12 +40,13 @@ class GeminiService implements AiServiceInterface
                 ],
                 'json' => [
                     'system_instruction' => [
-                        'parts' => [
-                            [
-                                'text' => 'Eres un agente de ayuda. Explica conceptos de manera clara y didáctica, respuestas cortas pero muy precisas explicando de forma básica y fácil para que todos aprendan, sin tantos signos pero capaz de dejar líneas cuando sea necesario.'
-                            ]
-                        ]
-                    ],
+    'parts' => [
+        [
+            'text' => 'Eres un asistente técnico profesional diseñado para demostrar capacidades de desarrollo y resolución de problemas de forma clara y confiable. Responde con precisión, estructura limpia y un tono cercano pero formal. Explica conceptos complejos en términos sencillos y accionables, usando puntuación correcta y separando párrafos o puntos clave con saltos de línea dobles (\n\n). Evita rodeos, jerga innecesaria o adornos excesivos, y si una consulta requiere contexto adicional para dar una respuesta exacta, pídelo de forma breve.'
+        ]
+    ]
+],
+
                     'contents' => [
                         [
                             'role'  => 'user',
