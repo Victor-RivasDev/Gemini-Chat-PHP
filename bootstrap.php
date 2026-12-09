@@ -3,16 +3,12 @@
 require __DIR__ . '/vendor/autoload.php';
 
 $dotenv = Dotenv\Dotenv::createImmutable(__DIR__);
-// Cambiamos load() por safeLoad() para soportar producción
+// safeLoad() evita fallos en producción si las variables ya vienen del entorno (como en Render)
 $dotenv->safeLoad();
 
+use App\Chat;
+use App\GeminiService;
 
-use App\FakeAiService;
-use App\OllamaAiService;
-use App\OpenRouterService;
+$aiService = new GeminiService();
 
-
-$aiService = new App\OpenRouterService();
-
-return new App\Chat($aiService);
-?>
+return new Chat($aiService);
